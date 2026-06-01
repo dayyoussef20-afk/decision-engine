@@ -1,10 +1,12 @@
 from flask import Flask, request, jsonify, render_template_string
 import requests
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 app = Flask(__name__)
 
-OPENROUTER_API_KEY = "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"
-
+OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 HTML = """
 <!DOCTYPE html>
 <html>
